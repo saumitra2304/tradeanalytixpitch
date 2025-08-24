@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeAnalytix - Investor Pitch Deck [Final Version]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: rgba(30, 41, 59, 0.5);
+            --border-color: rgba(55, 65, 81, 0.6);
+            --primary-green: #10B981;
+            --primary-blue: #3B82F6;
+            --primary-orange: #F97316;
+            --primary-purple: #8B5CF6;
+            --text-light: #F9FAFB;
+            --text-medium: #D1D5DB;
+            --text-dark: #9CA3AF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow: hidden; /* Hide horizontal scrollbar for slide container */
+        }
+
+        /* Slide Container */
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .slide {
+            min-width: 100vw;
+            min-height: 100vh; /* Allows content to grow */
+            height: fit-content; /* Let height be determined by content */
+            padding: 100px 60px; /* Vertical padding for spacing */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* <<< KEY FIX: Aligns content to the top */
+            align-items: center;
+            position: relative;
+            overflow-y: auto; /* Allows vertical scroll within a slide if needed */
+            background: var(--bg-dark); /* UNIFIED BACKGROUND */
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 12px;
+            background: rgba(17, 24, 39, 0.7);
+            padding: 12px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--primary-green);
+            transform: scale(1.5);
+            box-shadow: 0 0 15px var(--primary-green);
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-medium);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-arrow:hover {
+            background: var(--primary-green);
+            color: var(--text-light);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 20px var(--primary-green);
+        }
+
+        .nav-arrow.prev { left: 30px; }
+        .nav-arrow.next { right: 30px; }
+
+        /* Slide Content Styles */
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+            margin: auto 0; /* This helps center content on short slides */
+        }
+
+        .slide h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-green), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .slide h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .slide h2 .highlight {
+             color: var(--primary-green);
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-medium);
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .slide-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-medium);
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Generic Card Styling */
+        .glass-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-green);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Problem Statistics */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 60px auto;
+            max-width: 1000px;
+        }
+        
+        .problem-stat:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-orange);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* Feature Cards */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 60px auto;
+            max-width: 1200px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-medium);
+        }
+        
+        /* Feature Detail Slides */
+        .feature-detail {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .feature-detail-left { text-align: left; }
+        .feature-detail h2 { text-align: left; margin-bottom: 15px; }
+        .feature-detail .subtitle { text-align: left; margin: 0 0 30px 0; }
+        
+        .feature-bullets {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-bullets li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-medium);
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .feature-bullets li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .feature-example {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-top: 30px;
+            text-align: left;
+            font-style: italic;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Market Data Tables */
+        .market-table {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+
+        .market-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .market-table th, .market-table td {
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .market-table th {
+            background: var(--bg-card);
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .market-table td {
+            color: var(--text-medium);
+        }
+        .market-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .market-table tr:hover {
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .market-table .highlight {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        /* Competitive Landscape */
+        .competitor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+            max-width: 1200px;
+        }
+        
+        .competitor-card.tradeanalytix {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.2);
+            border-color: transparent;
+        }
+        
+        .competitor-card .competitor-name { font-size: 1.4rem; font-weight: 600; margin-bottom: 15px; }
+        .competitor-card .user-count { font-size: 2.5rem; font-weight: 800; color: var(--primary-green); margin-bottom: 10px; }
+        .competitor-card.tradeanalytix .user-count { color: white; }
+        .competitor-card .competitor-description { font-size: 1rem; color: var(--text-medium); line-height: 1.6; }
+        .competitor-card.tradeanalytix .competitor-description { color: var(--text-light); }
+        
+        /* Financials & Barriers Grids */
+        .financials-grid, .barriers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px auto;
+            max-width: 1200px;
+        }
+        .financial-card, .barrier-card { text-align: center; }
+        .revenue-amount { font-size: 2.5rem; font-weight: 700; color: var(--primary-green); margin-bottom: 10px; }
+        .segment-name { font-size: 1.3rem; font-weight: 600; color: var(--text-light); margin-bottom: 15px; }
+        .segment-details { font-size: 1rem; color: var(--text-medium); line-height: 1.6; }
+        .barrier-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .barrier-title { font-size: 1.4rem; font-weight: 600; color: var(--primary-orange); margin-bottom: 10px; }
+        .barrier-description { font-size: 1rem; color: var(--text-medium); line-height: 1.6; }
+
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-blue));
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+
+        /* Slide Numbers */
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(17, 24, 39, 0.7);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* CTA Buttons */
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-green);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
+        }
+        
+        .cta-button.secondary {
+             background: transparent;
+             border-color: var(--border-color);
+             color: var(--text-medium);
+             box-shadow: none;
+        }
+        
+        .cta-button.secondary:hover {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border-color: var(--primary-green);
+            box-shadow: none;
+        }
+        
+        /* Content Entrance Animations */
+        .anim-child {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .is-visible .anim-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .is-visible .anim-child:nth-child(2) { transition-delay: 0.1s; }
+        .is-visible .anim-child:nth-child(3) { transition-delay: 0.2s; }
+        .is-visible .anim-child:nth-child(4) { transition-delay: 0.3s; }
+        .is-visible .anim-child:nth-child(5) { transition-delay: 0.4s; }
+        .is-visible .anim-child:nth-child(6) { transition-delay: 0.5s; }
+        .is-visible .anim-child:nth-child(7) { transition-delay: 0.6s; }
+        .is-visible .anim-child:nth-child(8) { transition-delay: 0.7s; }
+
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .slide h1 { font-size: 3.5rem; }
+            .slide h2 { font-size: 2.5rem; }
+            .competitor-grid, .barriers-grid, .financials-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+            .features-container, .problem-grid { grid-template-columns: 1fr; gap: 20px; }
+            .feature-detail { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 80px 20px; }
+            .slide h1 { font-size: 2.5rem; }
+            .slide h2 { font-size: 2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .nav-container { display: none; } /* Hide dots on mobile, arrows are better */
+            .nav-arrow { width: 45px; height: 45px; font-size: 18px; }
+            .nav-arrow.prev { left: 15px; }
+            .nav-arrow.next { right: 15px; }
+            .cta-button { padding: 15px 30px; font-size: 1rem; }
+            .competitor-grid, .barriers-grid, .financials-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav-container">
+        <!-- Dots are generated by JS -->
+    </div>
+
+    <button class="nav-arrow prev" onclick="prevSlide()">‹</button>
+    <button class="nav-arrow next" onclick="nextSlide()">›</button>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Slides Container -->
+    <div class="slide-container" id="slideContainer">
+
+        <!-- Slide 1: Title -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="anim-child">TradeAnalytix</h1>
+                <div class="subtitle anim-child">Revolutionizing Retail Trading in India</div>
+                <div class="slide-text anim-child">
+                    The world's first integrated AI-powered trading ecosystem that transforms 
+                    retail traders into systematic, profitable investors
+                </div>
+                <div class="anim-child" style="margin-top: 60px; font-size: 1.4rem; color: var(--primary-green);">
+                    <strong>Empowering the Pro-tail Revolution</strong>
+                </div>
+            </div>
+            <div class="slide-number">1 / 15</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">The <span class="highlight">₹52,400 Crore</span> Problem</h2>
+                <div class="subtitle anim-child">India's retail trading boom is fundamentally broken.</div>
+                
+                <div class="problem-grid anim-child">
+                    <div class="glass-card problem-stat">
+                        <span class="stat-number">90%</span>
+                        <span class="stat-label">of retail traders lose money consistently</span>
+                    </div>
+                    <div class="glass-card problem-stat">
+                        <span class="stat-number">₹52,400 Cr</span>
+                        <span class="stat-label">lost by retail investors in FY2024</span>
+                    </div>
+                    <div class="glass-card problem-stat">
+                        <span class="stat-number">185M+</span>
+                        <span class="stat-label">Demat accounts with inadequate tools</span>
+                    </div>
+                    <div class="glass-card problem-stat">
+                        <span class="stat-number">₹61,000 Cr</span>
+                        <span class="stat-label">profit captured by institutions</span>
+                    </div>
+                </div>
+
+                <div class="slide-text anim-child" style="font-size: 1.1rem; max-width: 800px;">
+                    <strong>Root Cause:</strong> Retail traders operate with fragmented tools, lack quantitative analysis capabilities, 
+                    and trade on emotion rather than data—while institutions profit with sophisticated, integrated systems.
+                </div>
+            </div>
+            <div class="slide-number">2 / 15</div>
+        </div>
+
+        <!-- Slide 3: Market Opportunity -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">Massive <span class="highlight">Market Opportunity</span></h2>
+                <div class="subtitle anim-child">India's retail trading revolution represents the world's fastest-growing fintech opportunity.</div>
+                
+                <div class="market-table anim-child">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>2020</th>
+                                <th>2022</th>
+                                <th>2024</th>
+                                <th>2025 (Projected)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Demat Accounts</strong></td>
+                                <td>4.1 Crore</td>
+                                <td>11.0 Crore</td>
+                                <td class="highlight">18.5 Crore</td>
+                                <td class="highlight">22.0 Crore</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Monthly Growth</strong></td>
+                                <td>-</td>
+                                <td>2.9M/month</td>
+                                <td class="highlight">3.8M/month</td>
+                                <td class="highlight">4.5M/month</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SIP Inflows</strong></td>
+                                <td>₹8,000 Cr</td>
+                                <td>₹12,000 Cr</td>
+                                <td class="highlight">₹28,464 Cr</td>
+                                <td class="highlight">₹35,000 Cr</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="slide-text anim-child" style="max-width: 700px;">
+                    <strong>The "Pro-tail" Revolution:</strong> A new segment is emerging—sophisticated, digitally-native investors 
+                    who aspire to professional-level performance but lack institutional-grade tools.
+                </div>
+            </div>
+            <div class="slide-number">3 / 15</div>
+        </div>
+
+        <!-- Slide 4: Solution Overview -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">The <span class="highlight">TradeAnalytix Solution</span></h2>
+                <div class="subtitle anim-child">World's first end-to-end AI-powered trading ecosystem.</div>
+                
+                <div class="features-container anim-child">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-title">AI Research Chatbot</div>
+                        <div class="feature-description">
+                            Portfolio-aware intelligence that provides personalized insights based on your actual holdings across all brokers.
+                        </div>
+                    </div>
+
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">Natural Language Backtester</div>
+                        <div class="feature-description">
+                            Revolutionary technology that replaces 500+ lines of code with a single sentence in plain English.
+                        </div>
+                    </div>
+
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-title">Multi-Broker Aggregation</div>
+                        <div class="feature-description">
+                            Unified dashboard connecting all your accounts (Zerodha, Angel One, Groww, Upstox) for holistic portfolio management.
+                        </div>
+                    </div>
+
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">Automated Strategy Deployment</div>
+                        <div class="feature-description">
+                            One-click deployment of validated strategies with emotion-free execution across all your brokers.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4 / 15</div>
+        </div>
+
+        <!-- Slide 5: AI Research Chatbot Detail -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="feature-detail">
+                    <div class="feature-detail-left anim-child">
+                        <h2><span class="highlight">AI Research</span> Chatbot</h2>
+                        <div class="subtitle">Your Personalized Financial Analyst</div>
+                        <ul class="feature-bullets">
+                            <li><strong>Portfolio-Aware Intelligence:</strong> Understands your complete holdings across all brokers.</li>
+                            <li><strong>Real-Time Data Agents:</strong> Access to live financial data, news, sentiment analysis.</li>
+                            <li><strong>Domain Expertise:</strong> Trained on technical analysis & trading literature.</li>
+                            <li><strong>Natural Language Interface:</strong> Ask complex questions, get synthesized answers.</li>
+                            <li><strong>Hyper-Personalization:</strong> Insights specific to your portfolio context.</li>
+                        </ul>
+                        <div class="feature-example">
+                           "Analyze my IT sector exposure. Which holdings are vulnerable to rupee strengthening based on latest quarterly results?"
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card anim-child">
+                        <h3 style="color: var(--primary-green);">Why This Changes Everything</h3>
+                        <div style="font-size: 1.1rem; line-height: 1.7; color: var(--text-medium); text-align: left;">
+                            <p style="margin-bottom: 20px;"><strong>Current Reality:</strong> Traders waste hours jumping between Screener.in for fundamentals, TradingView for charts, news sites for sentiment—manually piecing together incomplete pictures.</p>
+                            <p><strong>TradeAnalytix Advantage:</strong> One conversation gets you everything—synthesized, personalized, and instantly actionable.</p>
+                             <div style="background: rgba(16, 185, 129, 0.1); padding: 20px; border-radius: 15px; margin-top: 20px; border: 1px solid var(--primary-green);">
+                                <strong style="color: var(--primary-green);">Unique Differentiator:</strong> Unlike generic AI, our chatbot knows your portfolio and has access to real-time Indian market data.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">5 / 15</div>
+        </div>
+
+        <!-- Slide 6: Natural Language Backtester Detail -->
+        <div class="slide">
+             <div class="slide-content">
+                <div class="feature-detail">
+                    <div class="feature-detail-left anim-child">
+                        <h2><span class="highlight">Natural Language</span> Backtester</h2>
+                        <div class="subtitle">Democratizing Quantitative Analysis</div>
+                        <ul class="feature-bullets">
+                            <li><strong>Code-Free Strategy Testing:</strong> Replace 500+ lines of programming with one sentence.</li>
+                            <li><strong>Institutional-Grade Metrics:</strong> Sharpe ratio, Sortino ratio, max drawdown.</li>
+                            <li><strong>AI Strategy Analyzer:</strong> Qualitative deep-dive into strategy improvements.</li>
+                            <li><strong>Smart Optimization:</strong> Automatically finds best parameters for max returns.</li>
+                        </ul>
+                        <div class="feature-example">
+                            "Enter long when RSI14 crosses above 30, exit when it crosses below 70, with 2% stop loss on Bank Nifty"
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card anim-child">
+                        <h3 style="color: var(--primary-blue);">Game-Changing Performance</h3>
+                        <div style="text-align: center; margin-bottom: 30px; font-weight: 700;">
+                            <span style="font-size: 2.5rem; color: var(--primary-orange);">6%</span>
+                            <span style="font-size: 2rem; color: var(--text-dark); margin: 0 15px;">→</span>
+                            <span style="font-size: 2.5rem; color: var(--primary-green);">31%</span>
+                            <p style="color: var(--text-medium); font-size: 1rem; margin-top: 10px;">Return After AI Optimization</p>
+                        </div>
+                         <div style="background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: 15px; border: 1px solid var(--primary-blue);">
+                             <strong style="color: var(--primary-blue);">Market Reality:</strong> Only quant firms had this capability. Now every retail trader can test strategies like a professional hedge fund.
+                         </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">6 / 15</div>
+        </div>
+
+        <!-- Slide 7: Portfolio Aggregation Detail -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="feature-detail">
+                     <div class="feature-detail-left anim-child">
+                        <h2><span class="highlight">Multi-Broker</span> Aggregation</h2>
+                        <div class="subtitle">The Unified Command Center</div>
+                        <ul class="feature-bullets">
+                           <li><strong>Universal Broker Support:</strong> Zerodha, Angel One, Groww, Upstox, etc.</li>
+                           <li><strong>Secure API Integration:</strong> Read-only, bank-level security.</li>
+                           <li><strong>Holistic Risk Management:</strong> Total exposure analysis and alerts.</li>
+                           <li><strong>Performance Tracking:</strong> Unified P&L across all brokers.</li>
+                        </ul>
+                        <div class="feature-example" style="border-color: var(--primary-purple);">
+                           <strong style="color: var(--primary-purple);">Pain Point:</strong> Active traders use 3-4 brokers but have no unified view, making risk management impossible. We solve this.
+                        </div>
+                    </div>
+                    <div class="glass-card anim-child">
+                        <h3 style="color: var(--primary-purple);">Why This Creates Stickiness</h3>
+                        <div style="font-size: 1.1rem; line-height: 1.7; color: var(--text-medium); text-align: left;">
+                            <p style="margin-bottom: 20px;"><strong>Network Effect:</strong> Once you aggregate all portfolios, TradeAnalytix becomes your primary interface with the market.</p>
+                            <p><strong>Foundation Feature:</strong> This enables our portfolio-aware AI and multi-broker strategy deployment, creating a feature competitors cannot easily replicate.</p>
+                             <div style="background: rgba(139, 92, 246, 0.1); padding: 20px; border-radius: 15px; margin-top: 20px; border: 1px solid var(--primary-purple);">
+                                <strong style="color: var(--primary-purple);">Result:</strong> Users can't live without it once they experience true unified portfolio management.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 15</div>
+        </div>
+
+        <!-- Slide 8: Automated Strategy Deployment Detail -->
+        <div class="slide">
+            <div class="slide-content">
+                 <div class="feature-detail">
+                     <div class="feature-detail-left anim-child">
+                        <h2><span class="highlight">Automated</span> Deployment</h2>
+                        <div class="subtitle">From Insight to Execution</div>
+                        <ul class="feature-bullets">
+                           <li><strong>One-Click Deployment:</strong> Validated strategies go live instantly.</li>
+                           <li><strong>Multi-Broker Execution:</strong> Trades across all connected accounts.</li>
+                           <li><strong>24/7 Market Monitoring:</strong> Never miss a trading opportunity.</li>
+                           <li><strong>Emotion-Free Trading:</strong> Removes fear, greed, and biases.</li>
+                        </ul>
+                        <div class="feature-example" style="border-color: var(--primary-orange);">
+                           <strong style="color: var(--primary-orange);">Impact:</strong> 80% of trading losses come from emotional decisions. Automation eliminates this completely.
+                        </div>
+                    </div>
+                    <div class="glass-card anim-child">
+                        <h3 style="color: var(--primary-orange);">The Complete Workflow</h3>
+                        <div style="font-size: 1.1rem; line-height: 1.7; color: var(--text-medium); text-align: left;">
+                           <p>1. Research with AI Chatbot</p>
+                           <p>2. Backtest with Natural Language</p>
+                           <p>3. Optimize with AI</p>
+                           <p>4. Deploy with One Click</p>
+                           <p>5. Execute Automatically</p>
+                           <div style="background: rgba(249, 115, 22, 0.1); padding: 20px; border-radius: 15px; margin-top: 20px; border: 1px solid var(--primary-orange);">
+                               <strong style="color: var(--primary-orange);">Result:</strong> Disciplined, systematic trading that actually makes money.
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8 / 15</div>
+        </div>
+
+        <!-- Slide 9: Competitive Landscape -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">Competitive <span class="highlight">Landscape</span></h2>
+                <div class="subtitle anim-child">Existing platforms serve fragments. We integrate everything.</div>
+                
+                <div class="competitor-grid anim-child">
+                    <div class="glass-card competitor-card tradeanalytix">
+                        <div class="competitor-name">TradeAnalytix</div>
+                        <div class="user-count">Target: 1M+</div>
+                        <div class="competitor-description">End-to-end AI trading ecosystem<br><strong>Unique:</strong> Integrated workflow</div>
+                    </div>
+                    <div class="glass-card competitor-card">
+                        <div class="competitor-name">TradingView</div>
+                        <div class="user-count">30M</div>
+                        <div class="competitor-description">Global users, 222M monthly visits<br><strong>Missing:</strong> Backtesting, Indian integration</div>
+                    </div>
+                    <div class="glass-card competitor-card">
+                        <div class="competitor-name">Screener.in</div>
+                        <div class="user-count">18M</div>
+                        <div class="competitor-description">Monthly visits, ₹24.8 Cr revenue<br><strong>Missing:</strong> Strategy testing, automation</div>
+                    </div>
+                </div>
+
+                <div class="slide-text anim-child" style="padding: 30px; border-radius: 15px; border: 1px solid var(--primary-green); background: rgba(16, 185, 129, 0.1); margin-top: 40px; max-width: 900px; text-align:center;">
+                    <h3 style="color: var(--primary-green); margin-bottom: 15px;">Our Competitive Moat</h3>
+                    While competitors offer point solutions, TradeAnalytix provides the only seamless journey from research to execution. This creates unprecedented user stickiness and defensibility.
+                </div>
+            </div>
+            <div class="slide-number">9 / 15</div>
+        </div>
+        
+        <!-- Slide 10: Business Model -->
+        <div class="slide">
+             <div class="slide-content">
+                <h2 class="anim-child">Multiple <span class="highlight">Revenue Streams</span></h2>
+                <div class="subtitle anim-child">Year 1 Financial Projections - Diversified B2C and B2B Strategy</div>
+                <div class="financials-grid anim-child">
+                    <div class="glass-card financial-card">
+                        <div class="segment-name">Retail Investors (B2C)</div>
+                        <div class="revenue-amount">₹4.32 Cr</div>
+                        <div class="segment-details">1,200 premium subs @ ₹3,000/mo</div>
+                    </div>
+                    <div class="glass-card financial-card">
+                        <div class="segment-name">Small Brokers</div>
+                        <div class="revenue-amount">₹72 L</div>
+                        <div class="segment-details">20 brokers @ ₹30,000/mo</div>
+                    </div>
+                    <div class="glass-card financial-card">
+                        <div class="segment-name">Wealth Managers</div>
+                        <div class="revenue-amount">₹65 L</div>
+                        <div class="segment-details">50 firms @ ₹80K/year + enterprise</div>
+                    </div>
+                     <div class="glass-card financial-card" style="grid-column: 1 / -1; background: linear-gradient(45deg, var(--primary-green), var(--primary-blue));">
+                        <div class="segment-name" style="color: white;">Total Year 1 Revenue</div>
+                        <div class="revenue-amount" style="color: white; font-size: 3rem;">₹7.13 Crore</div>
+                        <div style="color: white; font-weight: 600;">Net Profit: ₹4.19 Crore (59% Margin)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">10 / 15</div>
+        </div>
+        
+        <!-- Slide 11: Market Comparison & Size -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">Market Size <span class="highlight">& Opportunity</span></h2>
+                <div class="subtitle anim-child">Positioned to capture a significant share of a rapidly growing market.</div>
+                
+                <div class="financials-grid anim-child">
+                    <div class="glass-card financial-card">
+                        <div class="segment-name" style="color: var(--primary-blue);">TAM</div>
+                        <div class="revenue-amount" style="color: var(--text-light);">₹ 32000 Cr</div>
+                        <div class="segment-details">Total Indian Fintech Wealth-Tech Market</div>
+                    </div>
+                    <div class="glass-card financial-card">
+                        <div class="segment-name" style="color: var(--primary-purple);">SAM</div>
+                        <div class="revenue-amount" style="color: var(--text-light);">₹ 15000 Cr</div>
+                        <div class="segment-details">Trading Analytics & Tools Platform Market</div>
+                    </div>
+                    <div class="glass-card financial-card">
+                        <div class="segment-name" style="color: var(--primary-green);">SOM</div>
+                        <div class="revenue-amount" style="color: var(--text-light);">₹ 3200 Cr</div>
+                        <div class="segment-details">Serviceable Obtainable Market (3-Year Target)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">11 / 15</div>
+        </div>
+
+        <!-- Slide 12: Barriers to Entry -->
+        <div class="slide">
+             <div class="slide-content">
+                <h2 class="anim-child">Massive <span class="highlight">Barriers to Entry</span></h2>
+                <div class="subtitle anim-child">Building our platform requires a rare combination of expertise and resources.</div>
+                 <div class="barriers-grid anim-child">
+                    <div class="glass-card barrier-card">
+                        <div class="barrier-icon">📈</div>
+                        <div class="barrier-title">Trading Expertise</div>
+                        <div class="barrier-description">Deep understanding of Indian markets, regulations, and trading strategies.</div>
+                    </div>
+                    <div class="glass-card barrier-card">
+                        <div class="barrier-icon">🤖</div>
+                        <div class="barrier-title">AI/ML Mastery</div>
+                        <div class="barrier-description">Advanced NLP and quantitative modeling for financial markets.</div>
+                    </div>
+                    <div class="glass-card barrier-card">
+                        <div class="barrier-icon">💻</div>
+                        <div class="barrier-title">Technical Architecture</div>
+                        <div class="barrier-description">Scalable, secure, real-time systems handling massive data feeds.</div>
+                    </div>
+                    <div class="glass-card barrier-card">
+                        <div class="barrier-icon">🏦</div>
+                        <div class="barrier-title">Broker Partnerships</div>
+                        <div class="barrier-description">Complex API integrations and relationships with all major Indian brokers.</div>
+                    </div>
+                    <div class="glass-card barrier-card">
+                        <div class="barrier-icon">💰</div>
+                        <div class="barrier-title">Costly Data Integrations</div>
+                        <div class="barrier-description">Premium financial data feeds and real-time market data licenses.</div>
+                    </div>
+                    <div class="glass-card barrier-card">
+                        <div class="barrier-icon">⚖️</div>
+                        <div class="barrier-title">Regulatory Compliance</div>
+                        <div class="barrier-description">Navigating SEBI regulations, data protection laws, and financial compliance.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12 / 15</div>
+        </div>
+
+        <!-- Slide 13: Why Now -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">Why We Will <span class="highlight">Win</span></h2>
+                <div class="subtitle anim-child">A perfect convergence of market timing, technology maturity, and a paradigm shift in trading.</div>
+                <div class="features-container anim-child">
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-green);">🎯 Perfect Market Timing</h3>
+                        <p class="feature-description">185M+ Demat accounts seeking better tools, post-COVID digital adoption, and a maturing investor base ready for systematic trading.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-blue);">🚀 Technology Convergence</h3>
+                        <p class="feature-description">AI/LLM maturity enables natural language interfaces, cloud infrastructure makes scaling cost-effective, and broker APIs are now available.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-orange);">💡 Paradigm Shift</h3>
+                        <p class="feature-description">We are moving traders from fragmented tools to integrated workflows, from emotional trading to systematic execution, and from speculation to data-driven investing.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-purple);">🏆 First-Mover Advantage</h3>
+                        <p class="feature-description">No direct competitor offers an integrated approach. Our patent-pending tech and deep broker relationships create a defensible moat.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">13 / 15</div>
+        </div>
+
+        <!-- Slide 14: Investment Highlights -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="anim-child">Investment <span class="highlight">Highlights</span></h2>
+                <div class="subtitle anim-child">Why TradeAnalytix is the right investment at the right time.</div>
+                <div class="problem-grid anim-child">
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-green);">✅ Massive, Growing Market</h3>
+                        <p class="feature-description">185M+ Demat accounts, fastest growth globally. 3.8M new accounts monthly.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-blue);">✅ Unique, Defensible Solution</h3>
+                        <p class="feature-description">Integrated workflow moat is difficult to replicate. Patent-pending technology.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="color: var(--primary-orange);">✅ Strong Unit Economics</h3>
+                        <p class="feature-description">High-margin SaaS model with diverse B2C/B2B revenue. 59% net profit margin projected in Year 1.</p>
+                    </div>
+                     <div class="glass-card">
+                        <h3 style="color: var(--primary-purple);">✅ Scalable Platform</h3>
+                        <p class="feature-description">Architecture ready for multi-asset, multi-geography expansion beyond Indian equities.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">14 / 15</div>
+        </div>
+
+        <!-- Slide 15: Call to Action -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="anim-child">Join the Trading Revolution</h1>
+                <div class="subtitle anim-child">Be Part of the Transformation</div>
+                
+                <div class="slide-text anim-child" style="max-width: 900px;">
+                    TradeAnalytix isn't just another trading app. It's the platform that will define the future of retail investing in India. We're creating the tools that turn retail traders into systematic, profitable investors.
+                </div>
+
+                <div class="anim-child" style="margin: 60px 0;">
+                    <a href="tel:7506834886" class="cta-button">Request Demo</a>
+                    <a href="#" class="cta-button secondary">Download Pitch Deck</a>
+                </div>
+
+                 <div class="glass-card anim-child" style="max-width: 900px; margin: 40px auto; text-align: center;">
+                    <h3 style="color: var(--primary-green); margin-bottom: 25px;">Contact the Founders</h3>
+                    <div style="display: flex; justify-content: center; gap: 40px; font-size: 1.2rem; color: var(--text-medium); flex-wrap: wrap;">
+                        <span>📞 7506834886</span>
+                        <span>📞 7506834887</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="slide-number">15 / 15</div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideContainer = document.getElementById('slideContainer');
+        const progressBar = document.getElementById('progressBar');
+        const navContainer = document.querySelector('.nav-container');
+
+        // Dynamically create nav dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            dot.dataset.slide = i;
+            dot.addEventListener('click', () => goToSlide(i));
+            navContainer.appendChild(dot);
+        }
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        function animateSlideContent(slideIndex) {
+            slides.forEach(slide => slide.classList.remove('is-visible'));
+            const currentSlideElement = slides[slideIndex];
+            if (currentSlideElement) {
+                setTimeout(() => {
+                    currentSlideElement.classList.add('is-visible');
+                }, 50);
+            }
+        }
+
+        function updateSlide() {
+            const translateX = -currentSlide * 100;
+            slideContainer.style.transform = `translateX(${translateX}vw)`;
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+            navDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            animateSlideContent(currentSlide);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(slideIndex) {
+            if (slideIndex >= 0 && slideIndex < totalSlides) {
+                currentSlide = slideIndex;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (Math.abs(touchStartX - touchEndX) > 50) {
+                if (touchStartX > touchEndX) nextSlide();
+                else prevSlide();
+            }
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
